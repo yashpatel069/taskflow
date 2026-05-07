@@ -103,6 +103,4 @@ All endpoints require an authenticated session cookie.
 ```bash
 pip install gunicorn eventlet
 gunicorn -k eventlet -w 1 -b 0.0.0.0:8000 run:app
-```
 
-Enjoy 🚀
