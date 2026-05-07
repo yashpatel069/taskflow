@@ -1,0 +1,24 @@
+{% extends '_app_shell.html' %}
+{% block title %}{{ task.title }} · TaskFlow{% endblock %}
+{% block topbar_title %}Task #{{ task.id }}{% endblock %}
+{% block content %}
+<div class="card glass detail">
+  <div class="detail-head">
+    <h1>{{ task.title }}</h1>
+    <span class="badge badge-{{ task.priority }}">{{ task.priority }}</span>
+  </div>
+  <div class="detail-meta">
+    <span>Status: <b>{{ task.status }}</b></span>
+    <span>Category: <b>{{ task.category }}</b></span>
+    <span>Due: <b>{{ task.due_date or '—' }}</b></span>
+    <span>Owner: <b>{{ task.owner.name }}</b></span>
+  </div>
+  <p class="detail-desc">{{ task.description or 'No description.' }}</p>
+  <div class="row-gap">
+    <a class="btn btn-ghost" href="{{ url_for('tasks.dashboard') }}">← Back</a>
+    <button class="btn btn-primary" onclick='editTask({{ task.to_dict()|tojson }})'>Edit</button>
+  </div>
+</div>
+{% include '_task_modal.html' %}
+{% endblock %}
+{% block scripts %}<script>initDetail();</script>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends '_app_shell.html' %}
+{% block title %}Analytics · TaskFlow{% endblock %}
+{% block topbar_title %}Analytics{% endblock %}
+{% block content %}
+<div class="stats-row" id="statsRow"></div>
+<div class="analytics-grid">
+  <div class="card glass">
+    <h3>Status breakdown</h3>
+    <canvas id="statusChart" height="220"></canvas>
+  </div>
+  <div class="card glass">
+    <h3>Priority distribution</h3>
+    <canvas id="priorityChart" height="220"></canvas>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>initAnalytics();</script>
+{% endblock %}

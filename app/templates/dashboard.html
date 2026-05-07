@@ -1,0 +1,22 @@
+{% extends '_app_shell.html' %}
+{% block title %}Dashboard · TaskFlow{% endblock %}
+{% block topbar_title %}Dashboard{% endblock %}
+{% block topbar_actions %}
+  <input id="searchInput" class="input input-sm" placeholder="Search tasks…" />
+  <select id="filterStatus" class="input input-sm"><option value="">All status</option><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Done</option></select>
+  <select id="filterPriority" class="input input-sm"><option value="">All priority</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+  <select id="sortBy" class="input input-sm"><option value="created">Newest</option><option value="due">Due date</option><option value="priority">Priority</option></select>
+  <button class="btn btn-primary" id="newTaskBtn">+ New task</button>
+{% endblock %}
+{% block content %}
+<div class="stats-row" id="statsRow"></div>
+<div id="taskList" class="task-list"></div>
+<div id="emptyState" class="empty hidden">
+  <div class="empty-icon">✦</div>
+  <h3>No tasks yet</h3>
+  <p>Create your first task to get into flow.</p>
+  <button class="btn btn-primary" onclick="openTaskModal()">+ New task</button>
+</div>
+{% include '_task_modal.html' %}
+{% endblock %}
+{% block scripts %}<script>initDashboard();</script>{% endblock %}

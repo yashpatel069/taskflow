@@ -1,0 +1,30 @@
+<div class="modal" id="taskModal" aria-hidden="true">
+  <div class="modal-backdrop" onclick="closeTaskModal()"></div>
+  <div class="modal-card glass">
+    <div class="modal-head">
+      <h3 id="modalTitle">New task</h3>
+      <button class="icon-btn" onclick="closeTaskModal()">✕</button>
+    </div>
+    <form id="taskForm" class="form">
+      <input type="hidden" name="id" />
+      <label>Title<input name="title" required maxlength="200" /></label>
+      <label>Description<textarea name="description" rows="3" maxlength="5000"></textarea></label>
+      <div class="grid-2">
+        <label>Due date<input type="date" name="due_date" /></label>
+        <label>Category<input name="category" placeholder="general" /></label>
+      </div>
+      <div class="grid-2">
+        <label>Priority
+          <select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+        </label>
+        <label>Status
+          <select name="status"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Done</option></select>
+        </label>
+      </div>
+      <div class="row-gap">
+        <button type="button" class="btn btn-ghost" onclick="closeTaskModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

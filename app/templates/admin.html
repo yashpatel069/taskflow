@@ -1,0 +1,55 @@
+{% extends '_app_shell.html' %}
+{% block title %}Admin · TaskFlow{% endblock %}
+{% block topbar_title %}Admin Panel{% endblock %}
+{% block content %}
+<div class="card glass">
+  <h3>Users</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr>
+        <td><div class="u-cell"><div class="avatar avatar-sm" style="background:{{u.avatar_color}}">{{u.name[0]|upper}}</div>{{u.name}}</div></td>
+        <td>{{u.email}}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin.change_role', uid=u.id) }}" class="inline-form">
+            <select name="role" onchange="this.form.submit()" class="input input-sm">
+              <option value="user" {% if u.role=='user' %}selected{% endif %}>user</option>
+              <option value="admin" {% if u.role=='admin' %}selected{% endif %}>admin</option>
+            </select>
+          </form>
+        </td>
+        <td class="muted">{{ u.created_at.strftime('%b %d, %Y') }}</td>
+        <td>
+          <form method="post" action="{{ url_for('admin.delete_user', uid=u.id) }}" onsubmit="return confirm('Delete user?')">
+            <button class="btn btn-ghost btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+
+<div class="card glass" style="margin-top:24px">
+  <h3>Recent tasks</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Title</th><th>Owner</th><th>Status</th><th>Priority</th><th></th></tr></thead>
+    <tbody>
+    {% for t in tasks %}
+      <tr>
+        <td>{{ t.title }}</td>
+        <td>{{ t.owner.name }}</td>
+        <td><span class="badge badge-{{t.status}}">{{t.status}}</span></td>
+        <td><span class="badge badge-{{t.priority}}">{{t.priority}}</span></td>
+        <td>
+          <form method="post" action="{{ url_for('admin.delete_task', tid=t.id) }}" onsubmit="return confirm('Delete task?')">
+            <button class="btn btn-ghost btn-sm">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

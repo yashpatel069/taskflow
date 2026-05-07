@@ -1,0 +1,13 @@
+{% extends '_app_shell.html' %}
+{% block title %}Kanban · TaskFlow{% endblock %}
+{% block topbar_title %}Kanban Board{% endblock %}
+{% block topbar_actions %}<button class="btn btn-primary" id="newTaskBtn">+ New task</button>{% endblock %}
+{% block content %}
+<div class="kanban">
+  <div class="kcol" data-status="todo"><div class="kcol-h"><span class="kdot kdot-todo"></span> To do <em id="cnt-todo">0</em></div><div class="klist" data-status="todo"></div></div>
+  <div class="kcol" data-status="in_progress"><div class="kcol-h"><span class="kdot kdot-prog"></span> In progress <em id="cnt-in_progress">0</em></div><div class="klist" data-status="in_progress"></div></div>
+  <div class="kcol" data-status="done"><div class="kcol-h"><span class="kdot kdot-done"></span> Done <em id="cnt-done">0</em></div><div class="klist" data-status="done"></div></div>
+</div>
+{% include '_task_modal.html' %}
+{% endblock %}
+{% block scripts %}<script>initBoard();</script>{% endblock %}

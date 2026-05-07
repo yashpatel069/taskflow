@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}TaskFlow — Modern Task Management{% endblock %}
+{% block layout %}
+<header class="landing-nav">
+  <div class="brand"><div class="brand-logo">◆</div><span class="brand-name">TaskFlow</span></div>
+  <nav class="landing-links">
+    <a href="#features">Features</a>
+    <a href="#why">Why TaskFlow</a>
+    <a href="{{ url_for('auth.login') }}" class="btn btn-ghost">Sign in</a>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Get started</a>
+  </nav>
+</header>
+
+<main class="hero">
+  <div class="hero-inner">
+    <span class="pill">✦ Now with realtime sync</span>
+    <h1>Tasks that <span class="grad">flow</span>.<br>Teams that ship.</h1>
+    <p class="lede">A premium, dark-mode task manager with kanban, analytics, and live updates. Built for makers who care about craft.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" href="{{ url_for('auth.register') }}">Start free →</a>
+      <a class="btn btn-ghost btn-lg" href="{{ url_for('auth.login') }}">Sign in</a>
+    </div>
+    <div class="hero-card glass">
+      <div class="hc-row"><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></div>
+      <div class="hc-grid">
+        <div class="hc-col"><h4>To do</h4><div class="hc-task">Design auth flow</div><div class="hc-task">Wire database</div></div>
+        <div class="hc-col"><h4>In progress</h4><div class="hc-task hc-acc">Kanban DnD</div></div>
+        <div class="hc-col"><h4>Done</h4><div class="hc-task hc-done">Landing page</div><div class="hc-task hc-done">Brand</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section id="features" class="features">
+  <h2>Everything you need to ship</h2>
+  <div class="feat-grid">
+    <div class="feat glass"><div class="feat-i">⌘</div><h3>Kanban DnD</h3><p>Smooth drag-and-drop board with snappy interactions.</p></div>
+    <div class="feat glass"><div class="feat-i">⚡</div><h3>Realtime</h3><p>Socket.IO keeps every device in sync instantly.</p></div>
+    <div class="feat glass"><div class="feat-i">◔</div><h3>Analytics</h3><p>See progress with clean charts and stats.</p></div>
+    <div class="feat glass"><div class="feat-i">◉</div><h3>Roles</h3><p>Admins manage users and tasks from one panel.</p></div>
+    <div class="feat glass"><div class="feat-i">✦</div><h3>Glassmorphism</h3><p>Premium dark UI with gradient accents.</p></div>
+    <div class="feat glass"><div class="feat-i">⌥</div><h3>REST API</h3><p>Clean endpoints powered by Flask + MySQL.</p></div>
+  </div>
+</section>
+
+<footer class="foot">© TaskFlow · Crafted with Flask</footer>
+{% endblock %}
